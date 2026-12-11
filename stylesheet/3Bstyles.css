@@ -321,45 +321,58 @@ h1, h2, h3, h4 {
 .course-cta {
     margin-top: auto;
     width: 100%;
-}
-.table-wrapper {
-    overflow-x: auto;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+ }.table-wrapper {
+         overflow-x: visible;
 }
 
 .pricing-table {
-    width: 100%;
-    border-collapse: collapse;
-    background-color: rgba(15, 15, 20, 0.92);
-    min-width: 650px;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: 1fr;
 }
 
-.pricing-table caption {
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: var(--accent-silver);
+ .pricing-table thead {
+    display: none;
+}
+
+.pricing-table tbody {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
     padding: 1rem;
-    background-color: rgba(10, 10, 14, 0.95);
-    border-bottom: 2px solid var(--accent-blue);
 }
 
-.pricing-table th,
-.pricing-table td {
-    padding: 1rem 1.2rem;
-    text-align: left;
+.pricing-table tbody tr {
+    display: grid;
+    grid-template-columns: 1fr;
+    background-color: rgba(20, 20, 26, 0.95);
+    border: 1px solid var(--border-subtle);
+    border-top: 3px solid var(--accent-blue);
+    border-radius: 6px;
+    padding: 0.75rem;
+}
+
+.pricing-table tbody td {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+    padding: 0.6rem 0.5rem;
     border-bottom: 1px solid var(--border-subtle);
 }
 
-.pricing-table thead th {
-    background-color: var(--accent-blue);
-    color: #ffffff;
-    font-weight: 600;
+.pricing-table tbody td:last-child {
+    border-bottom: none;
 }
 
-.pricing-table tbody tr:hover {
-    background-color: rgba(43, 108, 176, 0.18);
+.pricing-table tbody td::before {
+    content: attr(data-label);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #63b3ed;
 }
+
 .support-card {
     background-color: rgba(12, 12, 16, 0.88);
     padding: 2.5rem;
@@ -660,4 +673,44 @@ h1, h2, h3, h4 {
     .form-card {
         padding: 1.5rem;
     }
+}
+.error-message {
+    color: #fc8181;
+    font-size: 0.85rem;
+    margin-top: 0.3rem;
+    min-height: 1.1rem;
+}
+
+.contact-form input.input-error,
+.contact-form select.input-error,
+.contact-form textarea.input-error {
+    border-color: var(--error-red);
+    box-shadow: 0 0 0 2px rgba(229, 62, 62, 0.25);
+}
+
+.contact-form input.input-valid,
+.contact-form select.input-valid,
+.contact-form textarea.input-valid {
+    border-color: var(--success-green);
+}
+
+.form-feedback {
+    margin-bottom: 1.25rem;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.form-feedback.error {
+    padding: 0.85rem 1rem;
+    background-color: rgba(229, 62, 62, 0.18);
+    border: 1px solid var(--error-red);
+    color: #feb2b2;
+}
+
+.form-feedback.success {
+    padding: 0.85rem 1rem;
+    background-color: rgba(56, 161, 105, 0.20);
+    border: 1px solid var(--success-green);
+    color: #9ae6b4;
 }

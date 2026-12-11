@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact &amp; Course Enrollment | 3B Consulting</title>
     <link rel="stylesheet" href="stylesheet/3Bstyles.css">
+    <script src="scripts/contactValidation.js" defer></script>
 </head>
 <body>
     <header class="site-header" id="header">
@@ -28,7 +29,7 @@
         <section class="hero hero-compact">
             <div class="container hero-content">
                 <h1>Contact &amp; Course Enrollment</h1>
-                <p>Ready to enroll in a 3B Consulting leadership module or request a custom enterprise proposal? Complete the validated inquiry form below and an advisor will respond within one business day.</p>
+                <p>Ready to enroll in a 3B Consulting leadership module or request a custom enterprise proposal? Complete the JavaScript-validated inquiry form below and an advisor will respond within one business day.</p>
             </div>
         </section>
 
@@ -36,30 +37,58 @@
             <div class="container form-layout">
                 <article class="form-card">
                     <h2 class="section-title form-heading">Enrollment &amp; Consultation Form</h2>
-                    <p class="form-note">Fields marked with <span class="required-star">*</span> are required.</p>
+                    <p class="form-note">Fields marked with <span class="required-star">*</span> are required. First Name, Last Name, and City automatically capitalize on entry.</p>
 
-                    <form action="mailto:rangerbob_fit@icloud.com" method="post" enctype="text/plain" class="contact-form">
+                    <div id="formFeedback" class="form-feedback" role="alert" aria-live="polite"></div>
+
+                    <form id="enrollmentForm" action="mailto:rangerbob_fit@icloud.com" method="post" enctype="text/plain" class="contact-form" novalidate>
                         <fieldset class="form-group-box">
                             <legend>Contact Information</legend>
 
-                            <div class="form-row">
-                                <label for="fullName">Full Name <span class="required-star">*</span></label>
-                                <input type="text" id="fullName" name="fullName" required minlength="2" maxlength="80" placeholder="Jane Doe">
+                            <div class="form-row-split">
+                                <div class="form-row">
+                                    <label for="firstName">First Name <span class="required-star">*</span></label>
+                                    <input type="text" id="firstName" name="firstName" required minlength="2" maxlength="40" placeholder="Jane">
+                                    <span class="error-message" id="firstNameError"></span>
+                                </div>
+
+                                <div class="form-row">
+                                    <label for="lastName">Last Name <span class="required-star">*</span></label>
+                                    <input type="text" id="lastName" name="lastName" required minlength="2" maxlength="40" placeholder="Doe">
+                                    <span class="error-message" id="lastNameError"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-row-split">
+                                <div class="form-row">
+                                    <label for="city">City <span class="required-star">*</span></label>
+                                    <input type="text" id="city" name="city" required minlength="2" maxlength="50" placeholder="Boston">
+                                    <span class="error-message" id="cityError"></span>
+                                </div>
+
+                                <div class="form-row">
+                                    <label for="zipCode">ZIP Code <span class="required-star">*</span></label>
+                                    <input type="text" id="zipCode" name="zipCode" required maxlength="10" placeholder="02110">
+                                    <span class="error-message" id="zipCodeError"></span>
+                                </div>
                             </div>
 
                             <div class="form-row">
                                 <label for="email">Work Email <span class="required-star">*</span></label>
                                 <input type="email" id="email" name="email" required placeholder="jane.doe@company.com">
+                                <span class="error-message" id="emailError"></span>
                             </div>
 
                             <div class="form-row">
-                                <label for="phone">Phone Number (Format: 555-123-4567) <span class="required-star">*</span></label>
-                                <input type="tel" id="phone" name="phone" required pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" placeholder="555-123-4567" title="Please enter a 10-digit phone number in the format 555-123-4567">
+                                <label for="phone">Phone Number (Format: 617-123-4567) <span class="required-star">*</span></label>
+                                <input type="tel" id="phone" name="phone" required placeholder="617-123-4567">
+                                <span class="error-message" id="phoneError"></span>
                             </div>
 
                             <div class="form-row">
                                 <label for="organization">Organization &amp; Title <span class="required-star">*</span></label>
                                 <input type="text" id="organization" name="organization" required minlength="2" maxlength="100" placeholder="Director of Operations, Acme Corp">
+                                <span class="error-message" id="organizationError"></span>
                             </div>
                         </fieldset>
 
@@ -76,17 +105,20 @@
                                     <option value="custom">Custom Corporate Workshop / Offsite</option>
                                     <option value="general">General Leadership Consultation</option>
                                 </select>
+                                <span class="error-message" id="courseSelectError"></span>
                             </div>
 
                             <div class="form-row-split">
                                 <div class="form-row">
                                     <label for="teamSize">Number of Participants <span class="required-star">*</span></label>
                                     <input type="number" id="teamSize" name="teamSize" required min="1" max="500" value="1">
+                                    <span class="error-message" id="teamSizeError"></span>
                                 </div>
 
                                 <div class="form-row">
                                     <label for="startDate">Target Start Date <span class="required-star">*</span></label>
                                     <input type="date" id="startDate" name="startDate" required min="2026-11-25">
+                                    <span class="error-message" id="startDateError"></span>
                                 </div>
                             </div>
 
@@ -102,6 +134,7 @@
                             <div class="form-row">
                                 <label for="goals">Leadership Goals or Operational Challenges <span class="required-star">*</span></label>
                                 <textarea id="goals" name="goals" rows="5" required minlength="15" maxlength="1000" placeholder="Tell us about your team, current challenges, or what you want to achieve through this course..."></textarea>
+                                <span class="error-message" id="goalsError"></span>
                             </div>
 
                             <div class="form-row checkbox-row">
@@ -109,6 +142,7 @@
                                     <input type="checkbox" id="consent" name="consent" required>
                                     I confirm that the information provided is accurate and agree to be contacted by 3B Consulting. <span class="required-star">*</span>
                                 </label>
+                                <span class="error-message" id="consentError"></span>
                             </div>
                         </fieldset>
 
@@ -124,7 +158,7 @@
                         <h3>Direct Headquarters</h3>
                         <p><strong>3B Consulting</strong><br>A Division of Ehrreich Enterprises<br>Natick, Massachusetts (Boston Metro)</p>
                         <p><strong>Email:</strong> <a href="mailto:rangerbob_fit@icloud.com" class="inline-link">rangerbob_fit@icloud.com</a></p>
-                        <p><strong>Support Hours:</strong> Mon&ndash;Fri, 7:00 AM &ndash; 6:00 PM EST</p>
+                        <p><strong>Support Hours:</strong> Mon&ndash;Fri, 9:00 AM &ndash; 5:00 PM EST</p>
                         <a href="support.html" class="card-link">View Full Support Schedule &rarr;</a>
                     </div>
                 </aside>
@@ -160,6 +194,15 @@
         </div>
         <div class="container footer-bottom">
             <p>&copy; 2026 3B Consulting | A Division of Ehrreich Enterprises | <a href="mailto:rangerbob_fit@icloud.com">rangerbob_fit@icloud.com</a></p>
+            <div>
+  <script>
+    function displayLastModified() {
+       var lastModDate = document.lastModified;
+       document.write("This page was last modified on: " + lastModDate);
+    }
+    displayLastModified();
+  </script>
+  </div>
         </div>
     </footer>
 </body>
